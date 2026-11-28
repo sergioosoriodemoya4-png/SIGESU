@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} · SIGESU</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container d-flex flex-wrap align-items-center gap-3 py-2">
+    <a class="navbar-brand fw-bold me-2" href="{{ url_for('inicio.panel') }}">SIGESU</a>
+    {% if g.usuario %}
+      <ul class="navbar-nav flex-row flex-wrap gap-3">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('inicio.panel') }}">Panel</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('solicitudes.lista') }}">Solicitudes</a></li>
+        {% if g.usuario.tiene_rol(Rol.ESTUDIANTE) %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('solicitudes.nueva') }}">Nueva solicitud</a></li>
+        {% endif %}
+        {% if g.usuario.tiene_rol(Rol.ADMINISTRADOR) %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.usuarios') }}">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.categorias') }}">Categorías</a></li>
+        {% endif %}
+        {% if g.usuario.tiene_rol(Rol.ADMINISTRADOR, Rol.SUPERVISOR) %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('reportes.resumen') }}">Reportes</a></li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('inicio.notificaciones') }}">
+            Notificaciones{% if no_leidas %} <span class="badge bg-danger">{{ no_leidas }}</span>{% endif %}
+          </a>
+        </li>
+      </ul>
+      <div class="ms-auto d-flex align-items-center gap-2 text-white-50 small">
+        <span>{{ g.usuario.nombre }} · {{ g.usuario.rol.value|capitalize }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <button class="btn btn-sm btn-outline-light">Salir</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</nav>
+
+<main class="container pb-5">
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% for categoria, mensaje in mensajes %}
+      <div class="alert alert-{{ categoria }} alert-dismissible fade show" role="alert">
+        {{ mensaje }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

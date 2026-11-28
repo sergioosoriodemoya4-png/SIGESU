@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-4">Reportes y estadísticas</h1>
+
+<form method="get" class="row g-2 align-items-end mb-4">
+  <div class="col-md-4">
+    <label class="form-label small" for="campo">Agrupar solicitudes por</label>
+    <select class="form-select" id="campo" name="campo">
+      {% for valor, etiqueta in campos %}
+        <option value="{{ valor }}" {% if valor == campo %}selected{% endif %}>{{ etiqueta }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Consultar</button></div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead class="table-light">
+        <tr><th>Grupo</th><th class="text-end">Solicitudes</th><th class="text-end">Porcentaje</th></tr>
+      </thead>
+      <tbody>
+        {% for grupo, cantidad in datos %}
+          <tr>
+            <td>{{ grupo }}</td>
+            <td class="text-end">{{ cantidad }}</td>
+            <td class="text-end">{{ ((cantidad / total * 100) if total else 0)|round(1) }} %</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="3" class="text-center text-muted py-4">Aún no hay solicitudes registradas.</td></tr>
+        {% endfor %}
+      </tbody>
+      {% if datos %}
+      <tfoot class="table-light">
+        <tr><th>Total</th><th class="text-end">{{ total }}</th><th></th></tr>
+      </tfoot>
+      {% endif %}
+    </table>
+  </div>
+</div>
+{% endblock %}

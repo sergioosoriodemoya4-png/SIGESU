@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Panel{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-1">Hola, {{ g.usuario.nombre }}</h1>
+<p class="text-muted mb-4">Resumen de solicitudes según su perfil.</p>
+
+<div class="row g-3 mb-4">
+  {% for estado in Estado %}
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="display-6 fw-semibold">{{ resumen.get(estado.value, 0) }}</div>
+          <div class="small text-muted">{{ estado.value|replace('_', ' ') }}</div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <strong>Solicitudes recientes</strong>
+    <a href="{{ url_for('solicitudes.lista') }}" class="small">Ver todas</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr><th>Código</th><th>Categoría</th><th>Estado</th><th>Registro</th></tr>
+      </thead>
+      <tbody>
+        {% for s in recientes %}
+          <tr>
+            <td><a href="{{ url_for('solicitudes.detalle', solicitud_id=s.id) }}">{{ s.codigo }}</a></td>
+            <td>{{ s.categoria_nombre }}</td>
+            <td><span class="badge text-bg-secondary">{{ s.estado.value }}</span></td>
+            <td>{{ s.fecha_registro.strftime('%d/%m/%Y') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-4">No hay solicitudes para mostrar.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

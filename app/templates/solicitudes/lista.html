@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Solicitudes{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Solicitudes</h1>
+  {% if g.usuario.tiene_rol(Rol.ESTUDIANTE) %}
+    <a class="btn btn-primary" href="{{ url_for('solicitudes.nueva') }}">Nueva solicitud</a>
+  {% endif %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>Código</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Solicitante</th><th>Responsable</th><th>Registro</th></tr>
+      </thead>
+      <tbody>
+        {% for s in solicitudes %}
+          <tr>
+            <td><a href="{{ url_for('solicitudes.detalle', solicitud_id=s.id) }}">{{ s.codigo }}</a></td>
+            <td>{{ s.categoria_nombre }}</td>
+            <td>{{ s.prioridad|capitalize }}</td>
+            <td><span class="badge text-bg-secondary">{{ s.estado.value }}</span></td>
+            <td>{{ s.solicitante_nombre }}</td>
+            <td>{{ s.responsable_nombre or '—' }}</td>
+            <td>{{ s.fecha_registro.strftime('%d/%m/%Y') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No hay solicitudes para mostrar.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
