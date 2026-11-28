@@ -1,11 +1,11 @@
 # Informe final: SIGESU, Sistema de Gestión de Servicios y Solicitudes Universitarias
 
-**Asignatura:** Ingeniería de Software
-**Docente:** Kevin Villarreal Jiménez
-**Fecha de entrega:** 28 de noviembre de 2026
-**Integrantes:** Sergio Osorio (proyecto desarrollado de forma individual)
-**Repositorio:** https://github.com/sergioosoriodemoya4-png/SIGESU
-**Tecnologías:** Python, Flask, MySQL 8, PyMySQL, Jinja2, Bootstrap 5, pytest, Git y GitHub
+**Asignatura:** Ingeniería de Software  
+**Docente:** Kevin Villarreal Jiménez  
+**Fecha de entrega:** 28 de noviembre de 2026  
+**Integrantes:** Sergio Osorio (proyecto desarrollado de forma individual)  
+**Repositorio:** https://github.com/sergioosoriodemoya4-png/SIGESU  
+**Tecnologías:** Python, Flask, MySQL 8, PyMySQL, Jinja2, Bootstrap 5, pytest, Git y GitHub  
 
 ## 1. Descripción de la solución
 

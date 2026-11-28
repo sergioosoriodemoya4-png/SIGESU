@@ -1,10 +1,10 @@
 # Acta de proyecto: SIGESU
 
-**Asignatura:** Ingeniería de Software
-**Docente:** Kevin Villarreal Jiménez
-**Fecha de entrega:** 28 de noviembre de 2026
-**Integrantes:** Sergio Osorio (proyecto desarrollado de forma individual) 
-**Repositorio:** https://github.com/sergioosoriodemoya4-png/SIGESU
+**Asignatura:** Ingeniería de Software  
+**Docente:** Kevin Villarreal Jiménez  
+**Fecha de entrega:** 28 de noviembre de 2026  
+**Integrantes:** Sergio Osorio (proyecto desarrollado de forma individual)  
+**Repositorio:** https://github.com/sergioosoriodemoya4-png/SIGESU  
 
 ## 1. Nombre del proyecto
 
