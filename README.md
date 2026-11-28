@@ -1,4 +1,4 @@
-# SIGESU — Sistema de Gestión de Servicios y Solicitudes Universitarias
+﻿# SIGESU — Sistema de Gestión de Servicios y Solicitudes Universitarias
 
 Aplicación web en **Python + Flask + MySQL** (HTML, CSS y Bootstrap en las vistas) para registrar,
 asignar, atender y consultar solicitudes universitarias, según la *Guía de desarrollo del proyecto
@@ -29,7 +29,7 @@ SIGESU/
 
 Clases principales del modelo OO: `Rol` (enum), `Usuario`, `Categoria`, `Solicitud`,
 `HistorialEstado`, `Notificacion`. Patrones de diseño usados: **Repository** (`repositorios.py`),
-**State** (transiciones de `Solicitud` en `dominio/estados.py`) y **Service Layer** (`servicios.py`).
+**Service Layer** (`servicios.py`). Las transiciones del ciclo de vida se implementan con una tabla de reglas en `dominio/estados.py`.
 
 ## Ciclo de vida de una solicitud
 
@@ -101,8 +101,7 @@ pytest
 ```
 
 Las pruebas de reglas de negocio no necesitan MySQL. Las pruebas de flujos completos con base de
-datos (registro, asignación, cambios de estado) deben hacerse manualmente y quedar como evidencia en
-el informe de pruebas.
+datos (registro, asignación, cambios de estado) se ejecutan con `SIGESU_TEST_MYSQL=1` (en PowerShell: `$env:SIGESU_TEST_MYSQL="1"`) y `python -m pytest -v`. Guarda la salida como evidencia en `docs/04_pruebas/evidencias/`.
 
 ## Notas de diseño
 
@@ -110,3 +109,5 @@ el informe de pruebas.
 - Todas las consultas usan parámetros (`%s`); los campos de reporte se validan con una lista blanca.
 - Los reportes se agrupan por estado, prioridad, categoría, responsable y periodo (mes).
 - Las notificaciones son internas. El correo electrónico no está implementado (opcional según la guía).
+
+
