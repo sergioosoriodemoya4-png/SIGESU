@@ -49,4 +49,4 @@ La prueba de integración crea usuarios y solicitudes nuevos en la base `sigesu`
 
 ## 7. Responsables
 
-Cada integrante ejecuta las pruebas automáticas en su propio equipo y guarda la captura de la salida en `docs/04_pruebas/evidencias/`. Responsables: [completar].
+El responsable ejecuta las pruebas automáticas en su equipo y guarda la captura de la salida en `docs/04_pruebas/evidencias/`. Responsable: Sergio Osorio.

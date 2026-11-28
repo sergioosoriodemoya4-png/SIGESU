@@ -10,7 +10,7 @@
 | ID | Riesgo | Prob. | Impacto | Acción de mitigación | Estado |
 |---|---|---|---|---|---|
 | R1 | Poco tiempo para completar la documentación antes de la fecha de entrega | Alta | Alto | Priorizar los documentos con más peso en la evaluación y avanzar en paralelo con el código | En curso |
-| R2 | Un integrante no conoce el proyecto y no puede responder en la sustentación | Media | Alto | Que cada integrante ejecute el sistema y las pruebas en su equipo y presente al menos un módulo | Pendiente |
+| R2 | Trabajo individual: todo el desarrollo y la documentación recaen en una sola persona | Alta | Alto | Priorizar los entregables de mayor peso y mantener el repositorio actualizado | En curso |
 | R3 | Pérdida de archivos o del trabajo del equipo | Baja | Alto | Repositorio en GitHub con commits frecuentes y copia local | Aplicada |
 | R4 | Diferencias entre el entorno de desarrollo y el de cada integrante (versiones de Python, MySQL, dependencias) | Media | Medio | Dependencias fijadas en `requirements.txt` y pasos de instalación en el README. Ya se detectó y corrigió la falta de `cryptography` para MySQL 8 | Aplicada |
 | R5 | Diagramas y documentos que no coinciden con el sistema desarrollado | Media | Alto | Elaborar los diagramas a partir del código real y revisarlos al terminar cada cambio | En curso |

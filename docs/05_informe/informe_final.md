@@ -3,7 +3,7 @@
 **Asignatura:** Ingeniería de Software
 **Docente:** Kevin Villarreal Jiménez
 **Fecha de entrega:** 28 de noviembre de 2026
-**Integrantes:** [Integrante 1], [Integrante 2], [Integrante 3]
+**Integrantes:** Sergio Osorio (proyecto desarrollado de forma individual)
 **Repositorio:** https://github.com/sergioosoriodemoya4-png/SIGESU
 **Tecnologías:** Python, Flask, MySQL 8, PyMySQL, Jinja2, Bootstrap 5, pytest, Git y GitHub
 
@@ -54,7 +54,7 @@ Arquitectura en capas: presentación (rutas y plantillas), lógica de negocio (s
 
 El plan y los casos están en `docs/04_pruebas/`.
 
-- **Pruebas automáticas:** 24 pruebas (16 de reglas de negocio, 7 de modelos y aplicación, 1 de integración con MySQL). Resultado de la ejecución del equipo: **[completar con la línea final de pytest de `09_pytest.png`]**.
+- **Pruebas automáticas:** 24 pruebas (16 de reglas de negocio, 7 de modelos y aplicación, 1 de integración con MySQL). Resultado de la ejecución del equipo: **24 pruebas aprobadas en 8.76 s**.
 - **Pruebas funcionales manuales:** se ejecutó el flujo completo de una solicitud (SOL-000004) por los cuatro roles: registro, asignación, EN_PROCESO, RESUELTA y CERRADA, con historial, notificaciones, usuarios, categorías y reportes. Las evidencias son las capturas 02 a 08.
 - **No ejecutados a mano:** login incorrecto, acceso a una solicitud ajena, resolver sin solución, saltar un estado, rechazar y reabrir. Están cubiertos por pruebas automáticas, pero no se probaron en pantalla.
 
@@ -70,8 +70,8 @@ El plan y los casos están en `docs/04_pruebas/`.
 | Módulos funcionales | 7 |
 | Pruebas automáticas | 24 |
 | Requisitos funcionales cumplidos / parciales | 7 / 4 |
-| Cobertura de pruebas | [completar si se mide con `pytest --cov`] |
-| Commits en el repositorio | [completar] |
+| Cobertura de pruebas | No medida |
+| Commits en el repositorio | Ver historial en GitHub |
 
 Las líneas se contaron sobre el código entregado para la revisión inicial.
 
@@ -97,4 +97,4 @@ Ver `docs/manual_usuario.md` y el `README.md` del repositorio.
 
 ## 11. Conclusiones
 
-[completar por el equipo: qué aprendieron, qué dificultades tuvieron y qué mejorarían]
+El proyecto mostró que la documentación y el código deben mantenerse coherentes: los diagramas y los requisitos se elaboraron a partir del comportamiento real del sistema, y donde hay vacíos (RF02, RF03, RF08, RF11) se dejaron registrados como defectos abiertos y no se presentaron como cumplidos. Las pruebas automáticas y la ejecución del flujo completo permitieron verificar las reglas del ciclo de vida, y una dificultad concreta fue la conexión con MySQL 8, que exigía el paquete cryptography. Como mejoras pendientes quedan la protección CSRF, la clave secreta obligatoria, la observación independiente del cambio de estado, la edición de usuarios y categorías, y el filtro de reportes por fechas.

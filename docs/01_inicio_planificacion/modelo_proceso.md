@@ -11,7 +11,7 @@ Se eligió un **modelo incremental**. El sistema se construye por partes, y cada
 | Los requisitos están definidos desde el inicio | La guía del docente fija los siete módulos, los once requisitos funcionales y el ciclo de vida, por lo que no se necesita un modelo pensado para requisitos cambiantes |
 | El sistema se divide en módulos con pocas dependencias | Usuarios, categorías, solicitudes, historial, notificaciones y reportes se pueden construir en orden |
 | Se necesita una versión funcional temprana | Cada incremento se puede ejecutar y probar, lo que reduce el riesgo de llegar a la entrega sin nada que funcione |
-| El tiempo es limitado y el equipo es de tres personas | Se pueden repartir módulos entre los integrantes y avanzar en paralelo |
+| El tiempo es limitado y el trabajo es individual | Se avanza módulo a módulo y siempre queda una versión funcional |
 | La calidad se controla durante el desarrollo | Cada incremento incluye sus pruebas automáticas, no solo al final |
 
 ## 3. Incrementos
@@ -28,7 +28,7 @@ Se eligió un **modelo incremental**. El sistema se construye por partes, y cada
 ## 4. Alternativas descartadas
 
 - **Cascada:** no permite corregir fallos del diseño una vez avanzado el desarrollo, y la versión funcional llegaría al final.
-- **Scrum completo:** exige reuniones regulares, un responsable del producto y varios ciclos de tiempo fijo, lo cual es más de lo que un equipo de tres personas en un periodo corto puede sostener.
+- **Scrum completo:** exige reuniones regulares, un responsable del producto y varios ciclos de tiempo fijo, lo cual es más de lo que una sola persona en un periodo corto puede sostener.
 
 ## 5. Prácticas de apoyo
 
